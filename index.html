@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Garv Chawla — ML & Data Science Portfolio</title>
+  <meta name="description" content="Garv Chawla — IIIT Hyderabad B.Tech CSE + MS by Research (CSD). Data Science, Machine Learning, Responsible AI." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- 3D background canvas -->
+  <canvas id="bg-canvas"></canvas>
+  <div class="aurora"><span></span><span></span><span></span></div>
+  <div class="grain"></div>
+
+  <!-- Scroll progress bar -->
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <!-- Custom cursor glow -->
+  <div class="cursor-glow" id="cursor-glow"></div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <a href="#hero" class="nav-logo">GC<span class="accent">.</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#contact" class="nav-cta">Contact</a></li>
+    </ul>
+    <button class="nav-burger" id="nav-burger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <header class="hero" id="hero">
+    <div class="hero-content">
+      <p class="hero-status reveal"><span class="status-dot"></span> Incoming @ IIIT Hyderabad · Open to collaborations</p>
+      <p class="hero-eyebrow reveal">// Hello, world — I am</p>
+      <h1 class="hero-title">
+        <span class="line reveal">Garv</span>
+        <span class="line reveal gradient-text">Chawla</span>
+      </h1>
+      <p class="hero-sub reveal">
+        <span class="typed-prefix">&gt;</span> <span id="typed"></span><span class="type-caret">▊</span>
+      </p>
+      <p class="hero-desc reveal">
+        Incoming <strong>IIIT Hyderabad</strong> student — B.Tech CSE + MS by Research (CSD).
+        I build end-to-end machine learning systems: from web scraping and cloud ETL
+        pipelines to live analytics dashboards.
+      </p>
+      <div class="hero-actions reveal">
+        <a href="#projects" class="btn btn-primary">View Projects <span class="btn-arrow">→</span></a>
+        <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+      </div>
+      <div class="hero-socials reveal">
+        <a href="https://github.com/garvchawla5678" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18.92-.26 1.9-.38 2.88-.39.98.01 1.96.13 2.88.39 2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A10.51 10.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/garv-chawla-9a65bb328/" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+        </a>
+        <a href="https://kaggle.com/garvchawla78" target="_blank" rel="noopener" aria-label="Kaggle">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M18.83 23.28c-.02.1-.11.16-.25.16h-3.3c-.16 0-.3-.07-.42-.22l-5.4-6.9-1.5 1.44v5.28c0 .27-.13.4-.4.4H4.98c-.27 0-.4-.13-.4-.4V.96c0-.27.13-.4.4-.4h2.58c.27 0 .4.13.4.4v12.85L14.42 7c.13-.15.28-.22.44-.22h3.42c.12 0 .2.05.24.15.04.11.02.2-.06.28l-6.55 6.6 6.87 8.98c.08.09.1.25.05.49z"/></svg>
+        </a>
+        <a href="mailto:garvchawla2024@gmail.com" aria-label="Email">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6L22 7"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <div class="mouse"><div class="wheel"></div></div>
+      <span>scroll</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about">
+      <div class="section-head">
+        <span class="section-num">01</span>
+        <h2 class="section-title">About <span class="gradient-text">Me</span></h2>
+      </div>
+      <div class="about-grid">
+        <div class="glass-card about-text tilt">
+          <p>
+            I'm a data science and machine learning engineer in the making, transitioning from
+            <strong>USICT, GGSIPU (Delhi)</strong> to <strong>IIIT Hyderabad's B.Tech CSE + MS by Research
+            (Computer Science &amp; Design)</strong> program — secured through the Lateral Entry Entrance
+            Exam (LEEE 2026), one of only <strong>~15 seats nationally</strong>.
+          </p>
+          <p>
+            I was also recently selected for <strong>Amazon ML Summer School 2026</strong> — one of ~3,000
+            selections out of 134,000+ registrations.
+          </p>
+          <p>
+            My research direction: <strong>Responsible AI, Fairness in ML</strong>, and the mathematical
+            foundations of machine learning — with a strong bias toward building production-style,
+            end-to-end systems rather than isolated notebooks.
+          </p>
+        </div>
+        <div class="stats-grid">
+          <div class="glass-card stat tilt">
+            <span class="stat-num" data-count="9.18">0</span>
+            <span class="stat-label">CGPA at GGSIPU</span>
+          </div>
+          <div class="glass-card stat tilt">
+            <span class="stat-num" data-count="380" data-suffix="+">0</span>
+            <span class="stat-label">LeetCode Problems</span>
+          </div>
+          <div class="glass-card stat tilt">
+            <span class="stat-num" data-count="958">0</span>
+            <span class="stat-label">Phones in Published Dataset</span>
+          </div>
+          <div class="glass-card stat tilt">
+            <span class="stat-num" data-count="15" data-prefix="~">0</span>
+            <span class="stat-label">Seats Nationally (CSD, IIIT-H)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EDUCATION ============ -->
+    <section class="section" id="education">
+      <div class="section-head">
+        <span class="section-num">02</span>
+        <h2 class="section-title">Educa<span class="gradient-text">tion</span></h2>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot pulse"></div>
+          <div class="glass-card timeline-card tilt">
+            <span class="chip chip-live">2026 — 2030 (Expected)</span>
+            <h3>IIIT Hyderabad</h3>
+            <p class="timeline-degree">B.Tech CSE + MS by Research (Computer Science &amp; Design)</p>
+            <p>Selected via LEEE 2026 — one of ~15 seats nationally for CSD. Research focus:
+               Responsible AI &amp; Fairness in ML (Machine Learning Lab, KCIS).</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="glass-card timeline-card tilt">
+            <span class="chip">Aug 2024 — 2026</span>
+            <h3>USICT, GGSIPU (Delhi)</h3>
+            <p class="timeline-degree">B.Tech CSE (Data Science) · CGPA 9.18/10</p>
+            <p>Top 3 in batch across 4 semesters. Class Representative, Placement Volunteer,
+               Music Club &amp; eSports Club Coordinator.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="glass-card timeline-card tilt">
+            <span class="chip">Completed — Diploma Level</span>
+            <h3>IIT Madras</h3>
+            <p class="timeline-degree">BS Data Science &amp; Applications · CGPA 9.08/10</p>
+            <p>Pursued concurrently; discontinued after the Diploma Level to focus on
+               IIIT Hyderabad, with an overall CGPA of 9.08/10.</p>
+          </div>
+        </div>
+      </div>
+      <div class="coursework reveal">
+        <span class="coursework-label">Relevant coursework —</span>
+        <span class="tag">Probability &amp; Statistics</span>
+        <span class="tag">Linear Algebra</span>
+        <span class="tag">Machine Learning</span>
+        <span class="tag">DSA</span>
+        <span class="tag">DBMS</span>
+        <span class="tag">Design &amp; Analysis of Algorithms</span>
+        <span class="tag">Python for Data Science</span>
+        <span class="tag">Statistical Learning</span>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="section" id="projects">
+      <div class="section-head">
+        <span class="section-num">03</span>
+        <h2 class="section-title">Flagship <span class="gradient-text">Projects</span></h2>
+      </div>
+
+      <div class="glass-card project-card project-featured tilt">
+        <div class="project-badge">⚡ Featured</div>
+        <h3>Smartphone Analytics — End-to-End ML-Ready ETL Pipeline &amp; Dashboard</h3>
+        <p class="project-stack mono">Python · AWS (S3, Lambda, RDS) · SQL · Streamlit · Selenium · Docker</p>
+        <ul class="project-points">
+          <li>Scraped <strong>958 smartphones</strong> via Selenium, cleaned with Pandas, pushed to
+              AWS S3 → Lambda auto-trigger → RDS PostgreSQL.</li>
+          <li>Engineered domain features (PPI, performance score, price tiers); surfaced insights like a
+              <strong>0.54 price–spec correlation</strong> and a <strong>₹23K average 5G premium uplift</strong>.</li>
+          <li>Built a 4-page interactive Streamlit dashboard (EDA trends, radar charts, parallel coordinate
+              plots), deployed on Streamlit Cloud with a <strong>live AWS RDS backend</strong>.</li>
+          <li>Published the cleaned dataset on Kaggle — <em>"Cleaned Smartphone Specs Dataset 2025 —
+              958 Phones"</em> — actively used by the community.</li>
+          <li>Architected for scalability across AWS RDS, Supabase, and local Docker deployment branches.</li>
+        </ul>
+        <div class="pipeline-viz mono">
+          <span class="pipe-node">Selenium</span><span class="pipe-arrow">→</span>
+          <span class="pipe-node">Pandas</span><span class="pipe-arrow">→</span>
+          <span class="pipe-node">S3</span><span class="pipe-arrow">→</span>
+          <span class="pipe-node">Lambda</span><span class="pipe-arrow">→</span>
+          <span class="pipe-node">RDS</span><span class="pipe-arrow">→</span>
+          <span class="pipe-node glow">Streamlit</span>
+        </div>
+      </div>
+
+      <div class="glass-card project-card tilt">
+        <h3>DSA &amp; Algorithms — Java Implementation Repository</h3>
+        <p class="project-stack mono">Java · Data Structures · Algorithms · 2024 — Present</p>
+        <ul class="project-points">
+          <li>Structured repository covering arrays, linked lists, trees, graphs, heaps, DP, and sorting/searching.</li>
+          <li>Strong competitive programming practice: graph algorithms (BFS/DFS/Dijkstra), DP patterns,
+              complexity analysis, and greedy strategies.</li>
+          <li><strong>380+ LeetCode problems</strong> solved across Easy/Medium/Hard.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="section" id="skills">
+      <div class="section-head">
+        <span class="section-num">04</span>
+        <h2 class="section-title">Tech <span class="gradient-text">Arsenal</span></h2>
+      </div>
+      <div class="skills-grid">
+        <div class="glass-card skill-group tilt">
+          <div class="skill-icon">⌨️</div>
+          <h4>Languages</h4>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Java</span><span class="tag">SQL</span><span class="tag">PostgreSQL</span></div>
+        </div>
+        <div class="glass-card skill-group tilt">
+          <div class="skill-icon">🧠</div>
+          <h4>ML &amp; Data Science</h4>
+          <div class="tags"><span class="tag">Linear / Logistic Regression</span><span class="tag">Naive Bayes</span><span class="tag">KNN</span><span class="tag">Decision Trees</span><span class="tag">Gradient Descent</span><span class="tag">Pandas</span><span class="tag">NumPy</span></div>
+        </div>
+        <div class="glass-card skill-group tilt">
+          <div class="skill-icon">∑</div>
+          <h4>Mathematics</h4>
+          <div class="tags"><span class="tag">Probability Theory</span><span class="tag">Bayes' Theorem</span><span class="tag">Central Limit Theorem</span><span class="tag">Linear Algebra</span><span class="tag">Statistics</span></div>
+        </div>
+        <div class="glass-card skill-group tilt">
+          <div class="skill-icon">☁️</div>
+          <h4>Cloud &amp; Tools</h4>
+          <div class="tags"><span class="tag">AWS S3</span><span class="tag">AWS Lambda</span><span class="tag">AWS RDS</span><span class="tag">Git / GitHub</span><span class="tag">Streamlit</span><span class="tag">Plotly</span><span class="tag">Selenium</span><span class="tag">Docker</span></div>
+        </div>
+        <div class="glass-card skill-group tilt wide">
+          <div class="skill-icon">⚙️</div>
+          <h4>Core Concepts</h4>
+          <div class="tags"><span class="tag">ETL Pipeline Design</span><span class="tag">Feature Engineering</span><span class="tag">Data Visualization</span><span class="tag">OOP</span><span class="tag">Web Scraping</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ACHIEVEMENTS ============ -->
+    <section class="section" id="achievements">
+      <div class="section-head">
+        <span class="section-num">05</span>
+        <h2 class="section-title">Achieve<span class="gradient-text">ments</span></h2>
+      </div>
+      <div class="achievements-grid">
+        <div class="glass-card achievement tilt">
+          <span class="achievement-icon">🏛️</span>
+          <h4>IIIT-H LEEE Selection 2026</h4>
+          <p>One of ~15 seats nationally for the CSD dual-degree program.</p>
+        </div>
+        <div class="glass-card achievement tilt">
+          <span class="achievement-icon">🚀</span>
+          <h4>Amazon ML Summer School '26</h4>
+          <p>Selected among ~3,000 of 134,000+ registrations.</p>
+        </div>
+        <div class="glass-card achievement tilt">
+          <span class="achievement-icon">🎓</span>
+          <h4>IIT Madras BS — Diploma Level</h4>
+          <p>Data Science &amp; Applications, CGPA 9.08/10.</p>
+        </div>
+        <div class="glass-card achievement tilt">
+          <span class="achievement-icon">📊</span>
+          <h4>Kaggle Dataset Publication</h4>
+          <p>Dec 2025 — actively used for EDA / ML benchmarking by the community.</p>
+        </div>
+        <div class="glass-card achievement tilt">
+          <span class="achievement-icon">🧩</span>
+          <h4>380+ LeetCode Problems</h4>
+          <p>Across Easy / Medium / Hard with consistent CP practice.</p>
+        </div>
+        <div class="glass-card achievement tilt">
+          <span class="achievement-icon">🛠️</span>
+          <h4>Live AWS-Deployed App</h4>
+          <p>End-to-end analytics pipeline on S3 + Lambda + RDS, live on Streamlit Cloud.</p>
+        </div>
+        <div class="glass-card achievement tilt">
+          <span class="achievement-icon">💡</span>
+          <h4>Smart India Hackathon 2025</h4>
+          <p>National-level hackathon participation.</p>
+        </div>
+        <div class="glass-card achievement tilt">
+          <span class="achievement-icon">♟️</span>
+          <h4>Chess — Elyxpression '26</h4>
+          <p>Competitive chess participation.</p>
+        </div>
+      </div>
+
+      <div class="leadership reveal">
+        <h3 class="leadership-title">Leadership @ USICT, GGSIPU</h3>
+        <div class="tags center">
+          <span class="tag lg">Class Representative</span>
+          <span class="tag lg">Placement Volunteer</span>
+          <span class="tag lg">Music Club Co-lead</span>
+          <span class="tag lg">eSports Club Co-lead</span>
+          <span class="tag lg">Web Dev Club</span>
+          <span class="tag lg">Dev Club</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact-section" id="contact">
+      <div class="section-head center">
+        <span class="section-num">06</span>
+        <h2 class="section-title">Let's <span class="gradient-text">Connect</span></h2>
+      </div>
+      <p class="contact-lead reveal">
+        Open to research collaborations, ML projects, and interesting conversations
+        about responsible AI.
+      </p>
+      <div class="contact-cards">
+        <a class="glass-card contact-card tilt" href="mailto:garvchawla2024@gmail.com">
+          <span class="contact-icon">✉️</span>
+          <span class="contact-label">Email</span>
+          <span class="contact-value mono">garvchawla2024@gmail.com</span>
+        </a>
+        <a class="glass-card contact-card tilt" href="https://www.linkedin.com/in/garv-chawla-9a65bb328/" target="_blank" rel="noopener">
+          <span class="contact-icon">💼</span>
+          <span class="contact-label">LinkedIn</span>
+          <span class="contact-value mono">/in/garv-chawla-9a65bb328</span>
+        </a>
+        <a class="glass-card contact-card tilt" href="https://github.com/garvchawla5678" target="_blank" rel="noopener">
+          <span class="contact-icon">🐙</span>
+          <span class="contact-label">GitHub</span>
+          <span class="contact-value mono">@garvchawla5678</span>
+        </a>
+        <a class="glass-card contact-card tilt" href="https://kaggle.com/garvchawla78" target="_blank" rel="noopener">
+          <span class="contact-icon">📈</span>
+          <span class="contact-label">Kaggle</span>
+          <span class="contact-value mono">@garvchawla78</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Designed &amp; built by <span class="gradient-text">Garv Chawla</span> · © 2026</p>
+    <p class="mono footer-mono">while(alive) { learn(); build(); ship(); }</p>
+  </footer>
+
+  <!-- Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <script src="js/three-scene.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
