@@ -1,0 +1,162 @@
+/*
+ * Project data, shared by the project book, garv.sh, and the case-study
+ * page (project.html?p=<slug>). Order = page order in the book.
+ */
+(function () {
+  'use strict';
+
+  const github = 'https://github.com/garvchawla5678/';
+  const cdn = 'https://cdn.jsdelivr.net/gh/garvchawla5678/';
+
+  window.PROJECTS = [
+    {
+      slug: 'smartphone-analytics',
+      category: 'data engineering / personal',
+      status: 'live',
+      title: 'Smartphone analytics',
+      subtitle: 'From 958 scraped phones to a live, queryable dashboard.',
+      stack: 'Python · Selenium · Pandas · AWS S3 / Lambda / RDS · SQL · Streamlit',
+      points: ['0.54 price–spec correlation', '₹23K average 5G premium', 'dataset published on Kaggle'],
+      art: 'smartphone',
+      links: [
+        { href: 'https://etl-pipeline-project-jdzkz58fcdpx2mvc9qiedp.streamlit.app/', label: 'live app' },
+        { href: 'https://www.kaggle.com/datasets/garvchawla78/cleaned-smartphone-specs-dataset-2025-958-phones', label: 'dataset' },
+        { href: github + 'ETL-Pipeline-project', label: 'code' },
+      ],
+      summary: 'I wanted to know whether phone prices really follow the specs, so I built the whole path myself: scrape, clean, store, query, and show.',
+      facts: [['958', 'phones scraped and cleaned'], ['0.54', 'price–spec correlation'], ['₹23K', 'average 5G premium']],
+      built: [
+        'Selenium scrapes current, in-stock phones; Pandas turns strings like "6 GB" and "5000 mAh" into clean numeric columns across 26+ fields.',
+        'Engineered features such as pixel density, a composite spec score, and price tiers.',
+        'The CSV lands in S3, an S3 event triggers a Lambda, and the Lambda loads it into PostgreSQL on RDS, so a new file refreshes everything.',
+        'A four-page Streamlit app covers trends, per-phone radar charts, and side-by-side comparisons, all through SQL.',
+        'Branches for AWS RDS, free Supabase, and an offline Docker Postgres setup.',
+      ],
+      figure: { src: cdn + 'ETL-Pipeline-project@main/AWS-RDS-workflow.png', alt: 'Architecture diagram: CSV to S3, Lambda load into RDS PostgreSQL, Streamlit dashboard reading from RDS.', caption: 'Pipeline architecture, from the repository.' },
+    },
+    {
+      slug: 'compute-cluster',
+      category: 'systems / IIIT-H coursework',
+      status: 'shipped',
+      title: 'Compute cluster, from scratch',
+      subtitle: 'Submit a program; a scheduler picks a machine, a worker runs it under limits, and the output streams back.',
+      stack: 'C11 · TCP · UDP discovery · fork / exec · pthreads',
+      points: ['FIFO + priority scheduling, preemption', 'heartbeats, dependencies, cron jobs', 'checkpoints and live migration'],
+      art: 'cluster',
+      links: [{ href: github + 'distributed-compute-cluster', label: 'code' }],
+      summary: 'A small compute cluster in C with a scheduler, workers, and a client, talking plain TCP with a text protocol. No frameworks, no RPC library.',
+      facts: [['3', 'programs: scheduler, worker, client'], ['4 / 4', 'course milestones implemented'], ['0', 'compiler warnings with -Wall -Wextra']],
+      built: [
+        'Workers and clients find the scheduler by UDP broadcast; an IP and port are only a fallback.',
+        'FIFO or priority scheduling, with preemptible jobs that make room for priority-1 work.',
+        'Jobs can wait on other jobs or whole groups, and cron templates resubmit on an interval.',
+        'Workers fork and exec each job under core, RAM, and time limits, running it as nobody when started with sudo.',
+        'Heartbeats and live telemetry, an executable cache, checkpoints, and live migration between workers.',
+      ],
+      demo: { href: 'index.html#cluster', label: 'Watch a job run through it on the home page' },
+    },
+    {
+      slug: 'c-shell',
+      category: 'systems / IIIT-H coursework',
+      status: 'shipped',
+      title: 'c-shell',
+      subtitle: 'A POSIX-style shell in C: lexer, parser, pipelines, redirection, and full job control.',
+      stack: 'C · fork / exec · process groups · signals · ptrace',
+      points: ['pipelines + &lt; &gt; &gt;&gt; redirection', 'Ctrl-C / Ctrl-Z to the whole job', 'syscall tracing with ptrace'],
+      art: 'c-shell',
+      links: [{ href: github + 'C-shell', label: 'code' }],
+      summary: 'A shell written from scratch: it reads a line, lexes it into tokens, parses commands and command groups, and runs them.',
+      facts: [['6', 'custom built-ins'], ['9', 'source modules'], ['-Werror', 'strict C11 build']],
+      built: [
+        'Every stage of a pipeline runs in one process group, so Ctrl-C and Ctrl-Z reach the whole job.',
+        'Redirection (&lt;, &gt;, &gt;&gt;) combines with pipes, sequencing, and background jobs.',
+        'Job control: list background jobs, resume them, and send them signals.',
+        'hop jumps to directories by frecency, a score of how often and how recently you visited them.',
+        'spy reads process details from /proc, and snoop traces system calls with ptrace.',
+      ],
+    },
+    {
+      slug: 'c-networking',
+      category: 'networking / IIIT-H coursework',
+      status: 'playable on LAN',
+      title: 'Same network, different rules',
+      subtitle: 'LAN multiplayer Mastermind over TCP or hand-rolled reliable UDP, plus an HTTP/1.1 client on raw sockets.',
+      stack: 'C · BSD sockets · TCP · UDP broadcast',
+      points: ['peers found by UDP broadcast', 'ACKs + retransmission by hand', 'chunked HTTP parsing'],
+      art: 'network',
+      links: [{ href: github + 'C-networking', label: 'code' }],
+      summary: 'Two network programs on raw BSD sockets with no networking libraries: just socket, bind, send, and receive.',
+      facts: [['2', 'programs from raw sockets'], ['0', 'networking libraries'], ['2', 'transports: TCP or reliable UDP']],
+      built: [
+        'tempest opens a TCP connection to wttr.in, writes the GET request by hand, and parses the status line, headers, and chunked bodies.',
+        'mastermind peers find each other with UDP broadcasts and drop stale entries.',
+        'A game runs over TCP, or over a hand-rolled reliable UDP with sequence numbers, ACKs, and retransmission.',
+        'A Docker Compose file starts several peers for a demo.',
+      ],
+    },
+    {
+      slug: 'c-concurrency',
+      category: 'concurrency / IIIT-H coursework',
+      status: 'shipped',
+      title: 'Concurrency, two ways',
+      subtitle: 'An airport baggage simulation with deadlock detection, and a threaded Bellman–Ford with benchmarks.',
+      stack: 'C · pthreads · mutexes · condition variables',
+      points: ['deterministic, order-stable output', 'deadlock detection', 'speedup vs cores and threads'],
+      art: 'concurrency',
+      links: [{ href: github + 'C-concurrency', label: 'code' }],
+      summary: 'Two multithreaded C programs built with only mutexes and condition variables: no barriers, no spinlocks.',
+      facts: [['3 + 2', 'scanner and handler threads'], ['2', 'sync primitives allowed'], ['3', 'benchmark sweeps']],
+      built: [
+        'Scanner and handler threads share a bounded belt while a scheduler thread advances a virtual clock tick by tick.',
+        'A ticket mechanism keeps same-timestamp events in input order, so the output is deterministic.',
+        'A deadlock detector reports impossible inputs and exits instead of hanging.',
+        'The threaded Bellman–Ford is benchmarked for runtime against cores, graph size, and thread count.',
+      ],
+      figure: { src: cdn + 'C-concurrency@main/plot_runtime_vs_cores.png', alt: 'Plot of the threaded Bellman–Ford runtime as the number of cores increases.', caption: 'Runtime against cores for the threaded Bellman–Ford, from the repository benchmarks.' },
+    },
+    {
+      slug: 'sms-spam',
+      category: 'machine learning / NLP',
+      status: 'shipped',
+      title: 'SMS spam classifier',
+      subtitle: 'Eight iterations, from eleven baseline models to a tuned ensemble.',
+      stack: 'Python · NLTK · scikit-learn · XGBoost · Optuna',
+      points: ['98.16% accuracy', '100% precision', 'TF-IDF bigrams + class balancing'],
+      art: 'tree',
+      links: [
+        { href: 'https://www.kaggle.com/code/garvchawla78/sms-spam-detection-full-analysis-from-eda-to-model', label: 'notebook' },
+        { href: github + 'SMS-Spam-Classifier', label: 'code' },
+      ],
+      summary: 'Spam or not spam, improved over eight rounds instead of stopping at the first good score.',
+      facts: [['98.16%', 'test accuracy'], ['100%', 'precision'], ['8', 'iterations']],
+      built: [
+        'UCI SMS Spam Collection: 5,572 messages, 5,169 after removing duplicates, with an 87 / 13 class split.',
+        'Preprocessing: lowercase, NLTK tokenisation, alphabetic tokens only, stopword removal, Porter stemming.',
+        'Started with 11 classifiers on TF-IDF; ExtraTrees led and a sigmoid SVM collapsed to predicting everything as ham.',
+        'Then bigrams and class balancing, length features, Optuna tuning with cross-validation, and ensembles.',
+      ],
+    },
+    {
+      slug: 'bank-on-a-phone-call',
+      category: 'applied AI / voice agent',
+      status: 'in progress',
+      title: 'Bank on a phone call',
+      subtitle: 'A Hindi, voice-first loan agent for feature-phone users: speak, show a document, get an answer. Still being built.',
+      stack: 'Python · FastAPI · Sarvam AI speech + vision · tool calling',
+      points: ['multi-turn Hindi speech', 'KYC document → structured fields', 'eligibility explained with policy clauses'],
+      art: 'voice',
+      links: [{ href: github + 'bank-on-a-phone-call', label: 'code so far' }],
+      summary: 'A loan agent you can talk to in Hindi, built for people with feature phones. It is still in progress; for now the call is simulated in the browser with push-to-talk.',
+      facts: [['Hindi', 'spoken conversation'], ['5', 'agent tools'], ['7', 'application states']],
+      built: [
+        'Speech goes through speech-to-text, an LLM tool-calling loop, and text-to-speech, all on Sarvam AI.',
+        'Tools verify a KYC document with vision, match loan products, quote policy clauses, fill the application, and check status.',
+        'Product matching against policy clauses is deterministic, so the agent can explain its answer.',
+        'An application moves from intake to disbursal through seven states, and every step is logged.',
+        'Telephony is a swappable adapter, ready for a real provider such as Exotel, Plivo, or Twilio.',
+      ],
+    },
+  ];
+
+  window.PROJECTS.forEach((project, index) => { project.number = String(index + 1).padStart(2, '0'); });
+})();
